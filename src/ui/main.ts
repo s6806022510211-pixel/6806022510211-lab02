@@ -78,8 +78,6 @@ const render = (current: readonly Equipment[]): void => {
   }
   summary.textContent = `มีอุปกรณ์ ${current.length} รายการ · ว่าง ${listAvailable(current).length}`;
 };
-
-
 // ---------- CP6 event ----------
 // ฟอร์มเพิ่ม:
 //   form.addEventListener("submit", (event) => { ... })
