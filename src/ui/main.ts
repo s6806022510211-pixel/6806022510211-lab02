@@ -4,8 +4,8 @@
 import type { Equipment } from "../types";
 import { loadItems } from "../data/store";
 // CP5–CP6: import ฟังก์ชันที่ต้องใช้เพิ่ม เช่น
-// import { listAvailable, borrowItem } from "../domain/borrowRules";
-// import { saveItems } from "../data/store";
+import { listAvailable, borrowItem } from "../domain/borrowRules";
+import { saveItems } from "../data/store";
 
 // ผู้ยืมของแอปนี้
 const USER_ID = "ก้อง";
@@ -50,7 +50,26 @@ const render = (current: readonly Equipment[]): void => {
   //    - ทุกปุ่มใส่ dataset.id = String(item.id)
   // 3. ใช้ textContent เท่านั้น ห้ามใช้ innerHTML กับชื่ออุปกรณ์ (XSS)
   // 4. summary บอกจำนวนที่ว่างด้วย เช่น "มีอุปกรณ์ 4 รายการ · ว่าง 2" (ใช้ listAvailable)
+  list.replaceChildren(); 
+ for (const item of current) {
+      const li = document.createElement("li");
+      li.textContent = `${item.name} · ${item.status}`;
+      const b = document.createElement("button");
+      b.dataset.id = String(item.id);
+      b.dataset.action = item.status === "available" ? "borrow" : "return";
+      b.textContent = item.status === "available" ? "ยืม" : "คืน";
+      li.append(b);
+
+      const c = document.createElement("button");
+      c.dataset.id = String(item.id);
+      c.dataset.action = "remove";
+      c.textContent = "ลบ";
+      li.append(c);
+      list.append(li);
+      summary.textContent = 
+    }
 };
+
 
 // ---------- CP6 event ----------
 // ฟอร์มเพิ่ม:
